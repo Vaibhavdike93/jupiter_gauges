@@ -12,12 +12,8 @@ export default function FloatingContactButtons() {
   );
 
   return (
-    <aside
-      className="floating-contact-container"
-      aria-label="Quick contact channels"
-    >
-      {/* 1. Phone Call Floating Button */}
-      <div style={{ position: 'relative' }}>
+    <aside className="floating-contact-container" aria-label="Quick contact channels">
+      <div className="floating-btn-wrap">
         {hoveredBtn === 'call' && (
           <div className="floating-contact-tooltip">
             Call: {COMPANY_INFO.contact.phonePrimary}
@@ -32,12 +28,11 @@ export default function FloatingContactButtons() {
           onFocus={() => setHoveredBtn('call')}
           onBlur={() => setHoveredBtn(null)}
         >
-          <Phone size={22} color="#FFFFFF" strokeWidth={2.2} />
+          <Phone size={21} color="#FFFFFF" strokeWidth={2.2} aria-hidden="true" />
         </a>
       </div>
 
-      {/* 2. WhatsApp Floating Button with Subtle Glow Halo */}
-      <div style={{ position: 'relative' }}>
+      <div className="floating-btn-wrap">
         {hoveredBtn === 'whatsapp' && (
           <div className="floating-contact-tooltip">
             Chat on WhatsApp
@@ -54,14 +49,11 @@ export default function FloatingContactButtons() {
           onFocus={() => setHoveredBtn('whatsapp')}
           onBlur={() => setHoveredBtn(null)}
         >
-          {/* Subtle outer halo ring */}
           <span className="whatsapp-halo-ring" aria-hidden="true" />
-
-          {/* Official WhatsApp SVG Logo */}
           <svg
             viewBox="0 0 24 24"
-            width="28"
-            height="28"
+            width="27"
+            height="27"
             fill="#FFFFFF"
             aria-hidden="true"
             style={{ position: 'relative', zIndex: 2 }}
@@ -73,4 +65,3 @@ export default function FloatingContactButtons() {
     </aside>
   );
 }
-

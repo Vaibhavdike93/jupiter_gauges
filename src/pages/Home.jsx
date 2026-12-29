@@ -15,30 +15,12 @@ import { COMPANY_INFO } from '../data/company';
 import HeroSlider from '../components/HeroSlider';
 
 const WHY_CHOOSE_US_ITEMS = [
-  {
-    icon: Award,
-    title: 'Certified Standards'
-  },
-  {
-    icon: Truck,
-    title: 'Fast & Rush Support'
-  },
-  {
-    icon: ThumbsUp,
-    title: 'Sub-Micron Precision'
-  },
-  {
-    icon: UserCheck,
-    title: 'Skilled Metrologists'
-  },
-  {
-    icon: Wrench,
-    title: 'High-Grade Materials'
-  },
-  {
-    icon: CalendarCheck,
-    title: 'Dependable Turnaround'
-  }
+  { icon: Award, title: 'Certified Standards' },
+  { icon: Truck, title: 'Fast & Rush Support' },
+  { icon: ThumbsUp, title: 'Sub-Micron Precision' },
+  { icon: UserCheck, title: 'Skilled Metrologists' },
+  { icon: Wrench, title: 'High-Grade Materials' },
+  { icon: CalendarCheck, title: 'Dependable Turnaround' }
 ];
 
 export default function Home({ setActivePage, onOpenQuote }) {
@@ -46,15 +28,11 @@ export default function Home({ setActivePage, onOpenQuote }) {
 
   return (
     <div>
-      {/* =========================================================================
-          1. CORPORATE HERO SLIDESHOW (5-Slide Reference-Inspired Industrial Showcase)
-          ========================================================================= */}
+      {/* 1. Hero Slideshow */}
       <HeroSlider setActivePage={setActivePage} onOpenQuote={onOpenQuote} />
 
-      {/* =========================================================================
-          2. FEATURED PRODUCT CATALOGUE SECTION
-          ========================================================================= */}
-      <section className="section" style={{ backgroundColor: 'var(--color-white)' }}>
+      {/* 2. Featured Product Catalogue */}
+      <section className="section section-white">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Gauging Products</span>
@@ -64,23 +42,23 @@ export default function Home({ setActivePage, onOpenQuote }) {
             </p>
           </div>
 
-          {/* 4 Column Product Grid on Desktop */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '20px',
-            marginBottom: '36px'
-          }}>
+          <div className="products-grid-featured">
             {featuredProducts.map((product) => (
-              <div key={product.id} className="product-card">
+              <article key={product.id} className="product-card">
                 <div className="product-img-wrap">
-                  <img src={product.image} alt={product.name} className="product-img" loading="lazy" />
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="product-img"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="product-card-body">
                   <h3 className="product-card-title">{product.name}</h3>
                   <p className="product-card-desc">{product.shortDesc}</p>
                   <div className="product-card-actions">
                     <button
+                      type="button"
                       onClick={() => onOpenQuote(product.name)}
                       className="btn btn-primary btn-sm"
                     >
@@ -88,56 +66,46 @@ export default function Home({ setActivePage, onOpenQuote }) {
                     </button>
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
-          <div style={{ textAlign: 'center' }}>
+          <div className="section-footer-cta">
             <button
+              type="button"
               onClick={() => setActivePage('products')}
               className="btn btn-secondary"
             >
-              Browse Product<ChevronRight size={16} />
+              Browse All Products <ChevronRight size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
       </section>
 
-
-
-      {/* =========================================================================
-          3. COMPANY OVERVIEW (Short Info from About Page)
-          ========================================================================= */}
+      {/* 3. Company Overview */}
       <section className="section section-alt">
         <div className="container">
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-            gap: '48px',
-            alignItems: 'center'
-          }}>
+          <div className="split-grid">
             <div>
-              <span className="section-tag">
-                Company Overview
-              </span>
-              <h2 className="section-title" style={{ textAlign: 'left', marginBottom: '16px' }}>
-                About Jupiter Gauges
-              </h2>
-              <p style={{ fontSize: '0.95rem', lineHeight: 1.65, color: 'var(--color-body-text)', marginBottom: '14px' }}>
+              <span className="section-tag">Company Overview</span>
+              <h2 className="section-title">About Jupiter Gauges</h2>
+              <p style={{ fontSize: '0.96rem', lineHeight: 1.7, color: 'var(--color-body-text)', marginBlockEnd: '14px' }}>
                 {COMPANY_INFO.shortAbout}
               </p>
-              <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--color-corporate-grey)', marginBottom: '24px' }}>
+              <p style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'var(--color-corporate-grey)', marginBlockEnd: '28px' }}>
                 {COMPANY_INFO.aboutDetail}
               </p>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+              <div className="btn-group">
                 <button
+                  type="button"
                   onClick={() => setActivePage('about')}
                   className="btn btn-primary"
                 >
-                  Learn More About Us <ArrowRight size={14} />
+                  Learn More About Us <ArrowRight size={15} aria-hidden="true" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => onOpenQuote()}
                   className="btn btn-secondary"
                 >
@@ -146,42 +114,26 @@ export default function Home({ setActivePage, onOpenQuote }) {
               </div>
             </div>
 
-            {/* Metrology / Standards Room Photo */}
-            <div>
-              <div style={{
-                borderRadius: 'var(--radius-md)',
-                overflow: 'hidden',
-                border: '1px solid var(--color-grey-border)',
-                boxShadow: 'var(--shadow-sm)',
-                backgroundColor: 'var(--color-white)'
-              }}>
-                <img
-                  src="./images/metrology_lab.jpg"
-                  alt="Jupiter Gauges - Dimensional Metrology Lab and Standards Room"
-                  style={{ width: '100%', height: 'auto', display: 'block' }}
-                />
-                <div style={{ padding: '12px 16px', fontSize: '0.8125rem', color: 'var(--color-corporate-grey)', backgroundColor: 'var(--color-white)' }}>
-                  Metrology room with comparative length standards and granite inspection surface
-                </div>
-              </div>
-            </div>
+            <figure className="media-frame">
+              <img
+                src="./images/metrology_lab.jpg"
+                alt="Jupiter Gauges - Dimensional Metrology Lab and Standards Room"
+                loading="lazy"
+              />
+              <figcaption className="media-caption">
+                Metrology room with comparative length standards and granite inspection surface
+              </figcaption>
+            </figure>
           </div>
         </div>
       </section>
 
-
-      {/* =========================================================================
-          4. WHY WE ARE BEST AND YOU SHOULD CHOOSE US SECTION
-          ========================================================================= */}
-      <section className="choose-us-section">
+      {/* 4. Why Choose Us */}
+      <section className="section section-white">
         <div className="container">
           <div className="section-header">
-            <span className="section-tag">
-              Why Choose Us
-            </span>
-            <h2 className="section-title">
-              Why We Are Best And You Should Choose Us
-            </h2>
+            <span className="section-tag">Why Choose Us</span>
+            <h2 className="section-title">Why We Are Best And You Should Choose Us</h2>
             <p className="section-subtitle">
               Delivering precision engineering, certified accuracy, and dependable customer service to manufacturing leaders.
             </p>
@@ -192,12 +144,10 @@ export default function Home({ setActivePage, onOpenQuote }) {
               const IconComponent = item.icon;
               return (
                 <div key={index} className="choose-us-card">
-                  <div className="choose-us-icon-box">
-                    <IconComponent size={24} strokeWidth={2} />
+                  <div className="choose-us-icon-box" aria-hidden="true">
+                    <IconComponent size={24} strokeWidth={1.9} />
                   </div>
-                  <div className="choose-us-title">
-                    {item.title}
-                  </div>
+                  <div className="choose-us-title">{item.title}</div>
                 </div>
               );
             })}
@@ -205,149 +155,64 @@ export default function Home({ setActivePage, onOpenQuote }) {
         </div>
       </section>
 
-      {/* =========================================================================
-          5. CLIENTS & INDUSTRIES SHOWCASE (Formal Corporate Roster)
-          ========================================================================= */}
+      {/* 5. Clients & Industry Partners */}
       <section className="section section-alt">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Trusted Partnerships</span>
-            <h2 className="section-title">Our Esteemed Clients & Industry Partners</h2>
+            <h2 className="section-title">Our Esteemed Clients &amp; Industry Partners</h2>
             <p className="section-subtitle">
               Supplying high-precision limit gauges and metrology standards to India's leading manufacturing enterprises.
             </p>
           </div>
 
-          {/* Client Logos Grid */}
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-            gap: '20px',
-            marginBottom: '36px'
-          }}>
+          <div className="clients-grid">
             {COMPANY_INFO.clients.map((client) => (
-              <div
-                key={client.id}
-                style={{
-                  backgroundColor: 'var(--color-white)',
-                  border: '1px solid var(--color-grey-border)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '20px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  transition: 'all 0.2s ease',
-                  boxShadow: 'var(--shadow-xs)',
-                  position: 'relative'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-primary-yellow)';
-                  e.currentTarget.style.transform = 'translateY(-3px)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-md)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = 'var(--color-grey-border)';
-                  e.currentTarget.style.transform = 'translateY(0)';
-                  e.currentTarget.style.boxShadow = 'var(--shadow-xs)';
-                }}
-              >
-                {/* Logo Container */}
-                <div style={{
-                  height: '84px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: '8px',
-                  backgroundColor: '#ffffff',
-                  borderRadius: 'var(--radius-sm)',
-                  marginBottom: '16px',
-                  border: '1px solid #f0f2f5'
-                }}>
+              <div key={client.id} className="client-card">
+                <div className="client-logo-box">
                   <img
                     src={client.logo}
                     alt={client.name}
-                    style={{
-                      maxHeight: '68px',
-                      maxWidth: '100%',
-                      objectFit: 'contain'
-                    }}
                     loading="lazy"
                   />
                 </div>
-
-                {/* Company Name */}
-                <div style={{
-                  fontSize: '0.95rem',
-                  fontWeight: '700',
-                  color: 'var(--color-heading)',
-                  marginBottom: '6px',
-                  lineHeight: 1.3
-                }}>
-                  {client.name}
-                </div>
-
-                {/* Segment */}
-                <div style={{
-                  fontSize: '0.8rem',
-                  color: 'var(--color-corporate-grey)',
-                  marginBottom: '14px',
-                  lineHeight: 1.4,
-                  flexGrow: 1
-                }}>
-                  {client.segment}
-                </div>
+                <div className="client-card-name">{client.name}</div>
+                <div className="client-card-segment">{client.segment}</div>
               </div>
             ))}
           </div>
 
-
-          <div style={{ textAlign: 'center' }}>
+          <div className="section-footer-cta">
             <button
+              type="button"
               onClick={() => setActivePage('clients')}
               className="btn btn-secondary"
             >
-              View Client Engagements <ChevronRight size={14} />
+              View Client Engagements <ChevronRight size={15} aria-hidden="true" />
             </button>
           </div>
         </div>
       </section>
 
-      {/* =========================================================================
-          6. CORPORATE CALL TO ACTION BANNER (Charcoal Accent Section)
-          ========================================================================= */}
-      <section style={{
-        backgroundColor: 'var(--color-charcoal)',
-        padding: '56px 0',
-        color: 'var(--color-white)',
-        borderTop: '3px solid var(--color-primary-yellow)'
-      }}>
-        <div className="container" style={{ textAlign: 'center' }}>
-          <h2 style={{
-            fontSize: 'clamp(1.5rem, 2.8vw, 2rem)',
-            color: 'var(--color-white)',
-            marginBottom: '12px',
-            fontWeight: '700',
-            letterSpacing: '-0.02em'
-          }}>
+      {/* 6. Call to Action Band */}
+      <section className="cta-band">
+        <div className="container">
+          <h2 className="cta-band-title">
             Require Standard or Custom Gauges for Your Production Line?
           </h2>
-          <p style={{
-            maxWidth: '640px',
-            margin: '0 auto 28px auto',
-            color: '#B2B9C0',
-            fontSize: '0.95rem',
-            lineHeight: 1.6
-          }}>
+          <p className="cta-band-desc">
             Share your specifications for a technical quotation.
           </p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', justifyContent: 'center' }}>
+          <div className="btn-group" style={{ justifyContent: 'center' }}>
             <button
+              type="button"
               onClick={() => onOpenQuote()}
               className="btn btn-primary btn-lg"
-              style={{ fontWeight: '600' }}
             >
-              <FileText size={16} /> Enquire Now
+              <FileText size={16} aria-hidden="true" /> Enquire Now
             </button>
             <button
+              type="button"
               onClick={() => setActivePage('contact')}
               className="btn btn-outline-white btn-lg"
             >

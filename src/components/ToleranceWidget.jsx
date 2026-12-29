@@ -6,7 +6,6 @@ export default function ToleranceWidget({ onOpenQuote }) {
   const [nominalSize, setNominalSize] = useState('25');
   const [toleranceClass, setToleranceClass] = useState('H7');
 
-  // ISO 286 / IS:3455 standard limit calculation for common engineering workshop fits
   const calculateLimits = () => {
     const size = parseFloat(nominalSize) || 25;
     let goLimit = size;
@@ -35,7 +34,6 @@ export default function ToleranceWidget({ onOpenQuote }) {
         toleranceDesc = 'Standard Machined Bore Fit';
       }
     } else {
-      // Shaft / External
       if (toleranceClass === 'h6') {
         const tol = size <= 18 ? 0.011 : size <= 30 ? 0.013 : size <= 50 ? 0.016 : 0.019;
         goLimit = size.toFixed(3);
@@ -65,109 +63,61 @@ export default function ToleranceWidget({ onOpenQuote }) {
   const { goLimit, noGoLimit, toleranceDesc, toleranceBand } = calculateLimits();
 
   return (
-    <div style={{
-      backgroundColor: 'var(--color-white)',
-      borderRadius: 'var(--radius-md)',
-      border: '1px solid var(--color-grey-border)',
-      boxShadow: 'var(--shadow-sm)',
-      padding: '28px 32px'
-    }}>
-      <div style={{
-        display: 'flex',
-        flexWrap: 'wrap',
-        alignItems: 'baseline',
-        justifyContent: 'space-between',
-        gap: '12px',
-        borderBottom: '1px solid var(--color-grey-border)',
-        paddingBottom: '16px',
-        marginBottom: '24px'
-      }}>
+    <div className="tolerance-card">
+      <div className="tolerance-header">
         <div>
-          <span className="section-tag" style={{ marginBottom: '8px' }}>
+          <span className="section-tag" style={{ marginBlockEnd: '8px' }}>
             Engineering Reference Utility
           </span>
           <h3 style={{ fontSize: '1.35rem', color: 'var(--color-heading)', margin: 0 }}>
-            ISO 286 Gauge Limit & Tolerance Calculator
+            ISO 286 Gauge Limit &amp; Tolerance Calculator
           </h3>
         </div>
-        <div style={{ fontSize: '0.8125rem', color: 'var(--color-corporate-grey)' }}>
-          Reference Standard: IS:3455 / DIN 2245 / ISO 286-2
+        <div style={{ fontSize: '0.8rem', fontFamily: 'var(--font-mono)', color: 'var(--color-corporate-grey)' }}>
+          IS:3455 / DIN 2245 / ISO 286-2
         </div>
       </div>
 
-      {/* Input Row */}
-      <div style={{
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '20px',
-        marginBottom: '24px'
-      }}>
-        {/* Inspection Feature */}
+      <div className="tolerance-inputs">
         <div>
-          <label className="form-label">
-            Component Feature
-          </label>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '6px' }}>
+          <label className="form-label">Component Feature</label>
+          <div className="tolerance-toggle">
             <button
               type="button"
               onClick={() => { setGaugeType('hole'); setToleranceClass('H7'); }}
-              style={{
-                padding: '9px 12px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid',
-                borderColor: gaugeType === 'hole' ? 'var(--color-charcoal)' : 'var(--color-grey-border)',
-                backgroundColor: gaugeType === 'hole' ? 'var(--color-charcoal)' : 'var(--color-white)',
-                color: gaugeType === 'hole' ? 'var(--color-white)' : 'var(--color-body-text)',
-                fontSize: '0.8125rem',
-                fontWeight: '600',
-                transition: 'all var(--transition-fast)'
-              }}
+              className={`tolerance-toggle-btn ${gaugeType === 'hole' ? 'is-active' : ''}`}
             >
               Internal Bore (Plug)
             </button>
             <button
               type="button"
               onClick={() => { setGaugeType('shaft'); setToleranceClass('h6'); }}
-              style={{
-                padding: '9px 12px',
-                borderRadius: 'var(--radius-sm)',
-                border: '1px solid',
-                borderColor: gaugeType === 'shaft' ? 'var(--color-charcoal)' : 'var(--color-grey-border)',
-                backgroundColor: gaugeType === 'shaft' ? 'var(--color-charcoal)' : 'var(--color-white)',
-                color: gaugeType === 'shaft' ? 'var(--color-white)' : 'var(--color-body-text)',
-                fontSize: '0.8125rem',
-                fontWeight: '600',
-                transition: 'all var(--transition-fast)'
-              }}
+              className={`tolerance-toggle-btn ${gaugeType === 'shaft' ? 'is-active' : ''}`}
             >
-              External Shaft (Ring/Snap)
+              External Shaft (Ring)
             </button>
           </div>
         </div>
 
-        {/* Nominal Diameter */}
         <div>
-          <label className="form-label">
-            Nominal Diameter (mm)
-          </label>
-          <input 
-            type="number" 
+          <label className="form-label" htmlFor="tol-nominal-size">Nominal Diameter (mm)</label>
+          <input
+            id="tol-nominal-size"
+            type="number"
             min="1"
             max="300"
             step="0.001"
             value={nominalSize}
             onChange={(e) => setNominalSize(e.target.value)}
-            className="form-input"
-            style={{ fontFamily: 'var(--font-mono)', fontWeight: '600' }}
+            className="form-input tabular-nums"
+            style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}
           />
         </div>
 
-        {/* Tolerance Grade */}
         <div>
-          <label className="form-label">
-            Tolerance Class
-          </label>
+          <label className="form-label" htmlFor="tol-class-select">Tolerance Class</label>
           <select
+            id="tol-class-select"
             value={toleranceClass}
             onChange={(e) => setToleranceClass(e.target.value)}
             className="form-select"
@@ -190,65 +140,54 @@ export default function ToleranceWidget({ onOpenQuote }) {
         </div>
       </div>
 
-      {/* Calculated Output Readout */}
-      <div style={{
-        backgroundColor: 'var(--color-grey-light)',
-        border: '1px solid var(--color-grey-border)',
-        borderRadius: 'var(--radius-sm)',
-        padding: '20px 24px',
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-        gap: '20px',
-        alignItems: 'center'
-      }}>
-        {/* GO Limit */}
+      <div className="tolerance-readout">
         <div>
-          <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--color-success)', fontWeight: '700', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-success)', fontWeight: 700, textTransform: 'uppercase' }}>
             ● GO Gauge Limit
           </div>
-          <div style={{ fontSize: '1.45rem', fontFamily: 'var(--font-mono)', fontWeight: '700', color: 'var(--color-heading)' }}>
+          <div className="tabular-nums" style={{ fontSize: '1.45rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--color-heading)' }}>
             Ø {goLimit} mm
           </div>
-          <div style={{ fontSize: '0.725rem', color: 'var(--color-corporate-grey)' }}>
+          <div style={{ fontSize: '0.74rem', color: 'var(--color-corporate-grey)' }}>
             Maximum Material Condition (MMC)
           </div>
         </div>
 
-        {/* NO-GO Limit */}
         <div>
-          <div style={{ fontSize: '0.75rem', fontFamily: 'var(--font-mono)', color: 'var(--color-error)', fontWeight: '700', textTransform: 'uppercase' }}>
+          <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-mono)', color: 'var(--color-error)', fontWeight: 700, textTransform: 'uppercase' }}>
             ● NO-GO Gauge Limit
           </div>
-          <div style={{ fontSize: '1.45rem', fontFamily: 'var(--font-mono)', fontWeight: '700', color: 'var(--color-heading)' }}>
+          <div className="tabular-nums" style={{ fontSize: '1.45rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: 'var(--color-heading)' }}>
             Ø {noGoLimit} mm
           </div>
-          <div style={{ fontSize: '0.725rem', color: 'var(--color-corporate-grey)' }}>
+          <div style={{ fontSize: '0.74rem', color: 'var(--color-corporate-grey)' }}>
             Least Material Condition (LMC)
           </div>
         </div>
 
-        {/* Description & Band */}
         <div>
-          <div style={{ fontSize: '0.75rem', color: 'var(--color-corporate-grey)', fontWeight: '600' }}>
-            Tolerance Band: <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-charcoal)' }}>{toleranceBand}</span>
+          <div style={{ fontSize: '0.76rem', color: 'var(--color-corporate-grey)', fontWeight: 600 }}>
+            Tolerance Band:{' '}
+            <span className="tabular-nums" style={{ fontFamily: 'var(--font-mono)', color: 'var(--color-heading)' }}>
+              {toleranceBand}
+            </span>
           </div>
-          <div style={{ fontSize: '0.8125rem', color: 'var(--color-body-text)', fontWeight: '500', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--color-body-text)', fontWeight: 500, marginBlockStart: '4px' }}>
             {toleranceDesc}
           </div>
         </div>
 
-        {/* Quote CTA */}
-        <div style={{ textAlign: 'right' }}>
+        <div>
           <button
+            type="button"
             onClick={() => {
               const specString = `Ø ${nominalSize} mm ${toleranceClass} (GO: ${goLimit} mm / NO-GO: ${noGoLimit} mm)`;
               const pName = gaugeType === 'hole' ? 'Plain Plug Gauges (GO / NO-GO)' : 'Plain Ring Gauges';
               onOpenQuote(pName, specString);
             }}
-            className="btn btn-primary btn-sm"
-            style={{ width: '100%', fontWeight: '600' }}
+            className="btn btn-primary btn-sm btn-block"
           >
-            Enquire for this Dimension <ArrowRight size={14} />
+            Enquire for this Dimension <ArrowRight size={14} aria-hidden="true" />
           </button>
         </div>
       </div>

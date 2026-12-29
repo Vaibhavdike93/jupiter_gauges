@@ -71,16 +71,14 @@ export default function App() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
-      {/* Navigation Bar */}
+    <div className="app-shell">
       <Navbar
         activePage={activePage}
         setActivePage={navigateToPage}
         onOpenQuote={handleOpenQuote}
       />
 
-      {/* Main Page Content */}
-      <main style={{ flex: 1 }}>
+      <main className="app-main">
         {(activePage === 'home' || activePage === '/') && (
           <Home
             setActivePage={navigateToPage}
@@ -125,20 +123,17 @@ export default function App() {
         )}
       </main>
 
-      {/* Footer */}
       <Footer
         setActivePage={navigateToPage}
         onOpenQuote={handleOpenQuote}
       />
 
-      {/* Universal Quote / RFQ Modal */}
       <QuoteModal
         isOpen={isQuoteModalOpen}
         onClose={() => setIsQuoteModalOpen(false)}
         preselectedProduct={quoteProduct}
       />
 
-      {/* Floating Call & WhatsApp Buttons */}
       <FloatingContactButtons />
     </div>
   );

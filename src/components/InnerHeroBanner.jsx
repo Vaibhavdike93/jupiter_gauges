@@ -18,8 +18,7 @@ export default function InnerHeroBanner({
   };
 
   return (
-    <section className="inner-hero-banner" role="banner" aria-label={heading}>
-      {/* Background Photographic Stage */}
+    <section className="inner-hero-banner" aria-label={heading}>
       <div className="inner-hero-bg-wrapper">
         <img
           src={bgImage}
@@ -30,14 +29,10 @@ export default function InnerHeroBanner({
         />
       </div>
 
-      {/* Multi-layer Overlays for High-Contrast Industrial Contrast */}
-      <div className="inner-hero-overlay-gradient" />
-      <div className="inner-hero-overlay-grid" />
-      <div className="inner-hero-corner-accent" />
+      <div className="inner-hero-overlay-gradient" aria-hidden="true" />
+      <div className="inner-hero-overlay-grid" aria-hidden="true" />
 
-      {/* Content Container */}
       <div className="container inner-hero-content">
-        {/* Breadcrumb Navigation */}
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav className="inner-hero-breadcrumb" aria-label="Breadcrumb">
             {breadcrumbs.map((crumb, idx) => {
@@ -48,7 +43,7 @@ export default function InnerHeroBanner({
               return (
                 <React.Fragment key={idx}>
                   {idx > 0 && (
-                    <ChevronRight size={13} className="inner-hero-breadcrumb-sep" />
+                    <ChevronRight size={13} className="inner-hero-breadcrumb-sep" aria-hidden="true" />
                   )}
                   {isLast ? (
                     <span className="inner-hero-breadcrumb-current" aria-current="page">
@@ -69,7 +64,6 @@ export default function InnerHeroBanner({
           </nav>
         )}
 
-        {/* Category Accent Label */}
         {label && (
           <div className="inner-hero-label-wrap">
             <span className="inner-hero-label-bar" aria-hidden="true" />
@@ -77,15 +71,12 @@ export default function InnerHeroBanner({
           </div>
         )}
 
-        {/* Primary Headline */}
         <h1 className="inner-hero-headline">{heading}</h1>
 
-        {/* Supporting Description */}
         {description && (
           <p className="inner-hero-description">{description}</p>
         )}
 
-        {/* Optional Call-to-Action Button */}
         {ctaText && onCtaClick && (
           <div className="inner-hero-cta-wrap">
             <button
@@ -101,4 +92,3 @@ export default function InnerHeroBanner({
     </section>
   );
 }
-
