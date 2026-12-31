@@ -2466,13 +2466,26 @@ dialog.quote-dialog::backdrop {
 }
 
 .footer-heading {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-family: var(--font-primary);
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--color-white);
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-block-end: 18px;
+  letter-spacing: 0.06em;
+  margin-block-end: 20px;
+  padding-block-end: 10px;
+  position: relative;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 0;
+  inline-size: 28px;
+  block-size: 2px;
+  border-radius: 2px;
+  background-color: var(--color-primary-yellow);
 }
 
 .footer-links {
