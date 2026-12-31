@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { 
-  ChevronLeft, 
-  ChevronRight, 
-  ChevronRight as ArrowIcon 
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronRight as ArrowIcon
 } from 'lucide-react';
 
 const AUTOPLAY_INTERVAL = 4500; // 4.5 seconds per slide
@@ -10,18 +10,22 @@ const AUTOPLAY_INTERVAL = 4500; // 4.5 seconds per slide
 const SLIDES = [
   {
     id: 1,
-    category: 'Precision Measurement',
-    headline: 'Precision Gauges for Quality-Driven Manufacturing',
-    description: 'Explore precision gauging solutions for dimensional inspection and manufacturing quality control.',
-    image: './images/hero_gauges.jpg',
-    imageAlt: 'Jupiter Gauges - Precision plug gauges, ring gauges, and industrial measuring instruments',
+    category: 'Accuracy in Measurement',
+    headline: 'Gauges for Quality Driven Manufacturing',
+    description: 'Jupiter Gauges is a trusted gauge manufacturer in Pune, Maharashtra offering reliable gauging solutions for dimensional inspection and quality control.',
+    image: './images/hero_gauges.webp',
+    imageWidth: 1376,
+    imageHeight: 768,
+    imageAlt: 'Jupiter Gauges - plug gauges, ring gauges, and industrial measuring instruments',
   },
   {
     id: 2,
     category: 'Industrial Gauging Solutions',
     headline: 'Reliable Gauging Solutions for Industry',
     description: 'Discover measurement and inspection products suited to industrial quality requirements.',
-    image: './images/manufacturing_facility.jpg',
+    image: './images/manufacturing_facility.webp',
+    imageWidth: 1376,
+    imageHeight: 768,
     imageAlt: 'Jupiter Gauges - Industrial manufacturing facility and precision machining setup',
   },
   {
@@ -29,7 +33,9 @@ const SLIDES = [
     category: 'Product Range',
     headline: 'Find the Right Gauge for Your Application',
     description: 'Explore our range of precision gauges and identify suitable solutions for your inspection needs.',
-    image: './images/master_setting_rings.jpg',
+    image: './images/plain_ring_gauges.webp',
+    imageWidth: 960,
+    imageHeight: 960,
     imageAlt: 'Jupiter Gauges - Comprehensive collection of master setting rings and industrial gauges',
   },
   {
@@ -37,7 +43,9 @@ const SLIDES = [
     category: 'Engineering and Quality',
     headline: 'Supporting Consistent Manufacturing Quality',
     description: 'Explore gauging solutions for dimensional verification across relevant engineering applications.',
-    image: './images/workbench_inspection.jpg',
+    image: './images/workbench_inspection.webp',
+    imageWidth: 1200,
+    imageHeight: 896,
     imageAlt: 'Jupiter Gauges - Gauge dimensional verification on granite metrology inspection surface',
   },
   {
@@ -45,7 +53,9 @@ const SLIDES = [
     category: 'Customer Enquiries',
     headline: 'Looking for a Suitable Gauging Solution?',
     description: 'Contact our team to discuss your product requirements and quotation enquiries.',
-    image: './images/od_master.jpg',
+    image: './images/od_master.webp',
+    imageWidth: 960,
+    imageHeight: 545,
     imageAlt: 'Jupiter Gauges - Custom precision OD masters and industrial gauging solutions',
   },
 ];
@@ -131,7 +141,7 @@ export default function HeroSlider({ setActivePage, onOpenQuote }) {
   };
 
   return (
-    <section 
+    <section
       className="hero-slideshow"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -146,14 +156,14 @@ export default function HeroSlider({ setActivePage, onOpenQuote }) {
     >
       {/* Top subtle autoplay progress bar */}
       <div className="hero-progress-track" aria-hidden="true">
-        <div 
+        <div
           key={`prog-${currentSlide}-${progressKey}`}
           className={`hero-progress-fill ${isHovered || !isVisible ? 'is-paused' : ''}`}
         />
       </div>
 
       {/* Horizontal Flex Slides Track with Smooth Hardware-Accelerated Sliding */}
-      <div 
+      <div
         className="hero-slides-track"
         style={{ transform: `translateX(-${currentSlide * 20}%)` }}
       >
@@ -161,7 +171,7 @@ export default function HeroSlider({ setActivePage, onOpenQuote }) {
           const isActive = index === currentSlide;
 
           return (
-            <div 
+            <div
               key={slide.id}
               className={`hero-slide-pane ${isActive ? 'active' : ''}`}
               aria-hidden={!isActive}
@@ -174,8 +184,11 @@ export default function HeroSlider({ setActivePage, onOpenQuote }) {
                 <img
                   src={slide.image}
                   alt={slide.imageAlt}
+                  width={slide.imageWidth}
+                  height={slide.imageHeight}
                   className="hero-slide-bg-img"
                   loading={index === 0 ? 'eager' : 'lazy'}
+                  fetchPriority={index === 0 ? 'high' : undefined}
                   decoding="async"
                 />
                 {/* Deep Industrial Contrast Gradient Overlay */}
@@ -193,10 +206,12 @@ export default function HeroSlider({ setActivePage, onOpenQuote }) {
                     <span className="hero-category-text">{slide.category}</span>
                   </div>
 
-                  {/* Slide Headline */}
-                  <h1 className="hero-slide-headline">
-                    {slide.headline}
-                  </h1>
+                  {/* Slide Headline — only the first slide renders an H1 to keep one H1 per page */}
+                  {index === 0 ? (
+                    <h1 className="hero-slide-headline">{slide.headline}</h1>
+                  ) : (
+                    <h2 className="hero-slide-headline">{slide.headline}</h2>
+                  )}
 
                   {/* Supporting Description */}
                   <p className="hero-slide-description">

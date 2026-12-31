@@ -44,9 +44,9 @@ export default function About({ setActivePage, onOpenQuote }) {
   return (
     <div>
       <InnerHeroBanner
-        heading="Precision Engineering. Trusted Accuracy."
-        description="Discover our commitment to manufacturing reliable, high-quality precision measuring instruments and delivering dimensional accuracy to industries."
-        bgImage="./images/metrology_lab.jpg"
+        heading="Advanced Engineering. Exceptional Accuracy."
+        description="Discover our commitment to manufacturing reliable, high quality precision measuring instruments and delivering dimensional accuracy to industries."
+        bgImage="./images/metrology_lab.webp"
         breadcrumbs={[
           { label: 'Home', pageId: 'home' },
           { label: 'About Us' }
@@ -63,6 +63,9 @@ export default function About({ setActivePage, onOpenQuote }) {
               <h2 className="section-title">About Us</h2>
               <p style={{ fontSize: '0.96rem', lineHeight: 1.7, color: 'var(--color-body-text)', marginBlockEnd: '14px' }}>
                 {COMPANY_INFO.shortAbout}
+              </p>
+              <p style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'var(--color-corporate-grey)', marginBlockEnd: '14px' }}>
+                {COMPANY_INFO.aboutFocus}
               </p>
               <p style={{ fontSize: '0.92rem', lineHeight: 1.7, color: 'var(--color-corporate-grey)', marginBlockEnd: '14px' }}>
                 {COMPANY_INFO.aboutDetail}
@@ -89,14 +92,15 @@ export default function About({ setActivePage, onOpenQuote }) {
               </div>
             </div>
 
-            <figure className="media-frame">
+            <figure className="media-frame media-frame-contain">
               <img
-                src="./images/metrology_lab.jpg"
-                alt="Jupiter Gauges - Dimensional Metrology Lab and Standards Room"
+                src="./images/jupiter_gauges_collection.webp"
+                alt="Jupiter Gauges precision plug gauges, ring gauges, thread plug gauge, and snap gauge collection"
+                width={1600}
+                height={1200}
+                loading="lazy"
+                decoding="async"
               />
-              <figcaption className="media-caption">
-                Metrology room with comparative length standards and granite inspection surface
-              </figcaption>
             </figure>
           </div>
         </div>

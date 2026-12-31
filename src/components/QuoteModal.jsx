@@ -132,10 +132,9 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
     >
       <div className="modal-header">
         <div>
-          <span className="badge badge-neutral">RFQ Transmittal</span>
-          <h1 id="quote-modal-title" className="modal-title">
+          <h2 id="quote-modal-title" className="modal-title">
             Request a Technical Quotation
-          </h1>
+          </h2>
         </div>
         <button
           type="button"
@@ -205,7 +204,7 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
                   id="modal-company"
                   type="text"
                   className={`form-input ${errors.company ? 'is-error' : ''}`}
-                  placeholder="e.g. Precision Engineering Ltd."
+                  placeholder="e.g. ABC Engineering Ltd."
                   value={formData.company}
                   onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                 />
@@ -262,9 +261,6 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
             </div>
 
             <div className="form-footer-bar">
-              <div className="form-assurance-note">
-                ✓ Dimensional inspection certificate traceable to standards included.
-              </div>
               <div className="btn-group">
                 <button type="button" onClick={handleModalClose} className="btn btn-outline-grey btn-sm">
                   Cancel

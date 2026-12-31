@@ -22,9 +22,12 @@ const NAV_ITEMS = [
 function BrandLogo() {
   return (
     <img
-      src="./images/jupiter_gauges_logo.png"
-      alt="Jupiter Gauges"
+      src="./images/jupiter_gauges_logo.webp"
+      alt="Jupiter Gauges – micron matters"
+      width={720}
+      height={291}
       className="brand-logo-img"
+      decoding="async"
     />
   );
 }
@@ -68,7 +71,7 @@ export default function Navbar({ activePage, setActivePage, onOpenQuote }) {
         <div className="container header-topbar-inner">
           <div className="header-topbar-tagline">
             <span className="header-topbar-dot" aria-hidden="true" />
-            <span>{COMPANY_INFO.tagline} · Pune, India</span>
+            <span>Pune, Maharashtra, India</span>
           </div>
 
           <div className="header-topbar-links">
@@ -203,9 +206,13 @@ export default function Navbar({ activePage, setActivePage, onOpenQuote }) {
           >
             <div className="mobile-drawer-header">
               <img
-                src="./images/jupiter_gauges_logo.png"
-                alt="Jupiter Gauges"
+                src="./images/jupiter_gauges_logo.webp"
+                alt="Jupiter Gauges – micron matters"
+                width={720}
+                height={291}
                 className="brand-logo-img brand-logo-img-sm"
+                loading="lazy"
+                decoding="async"
               />
               <button
                 type="button"

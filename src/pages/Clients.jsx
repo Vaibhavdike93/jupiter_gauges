@@ -24,9 +24,9 @@ export default function Clients({ setActivePage }) {
   return (
     <div>
       <InnerHeroBanner
-        heading="Building Trust Through Precision & Quality"
-        description="Partnering with manufacturing industries to deliver dependable gauging solutions, consistent quality and long-term business relationships."
-        bgImage="./images/workbench_inspection.jpg"
+        heading="Where Quality Builds Trust"
+        description="Partnering with manufacturing industries to deliver dependable gauging solutions, consistent quality and long term business relationships."
+        bgImage="./images/workbench_inspection.webp"
         breadcrumbs={[
           { label: 'Home', pageId: 'home' },
           { label: 'Clients' }
@@ -41,7 +41,7 @@ export default function Clients({ setActivePage }) {
             <span className="section-tag">Client Portfolio</span>
             <h2 className="section-title">Our Esteemed Clients &amp; Engineering Partners</h2>
             <p className="section-subtitle">
-              Jupiter Gauges maintains long-standing supply partnerships with prestigious automotive OEMs, forging plants, and machining corporations.
+              Jupiter Gauges maintains long standing supply partnerships with prestigious automotive OEMs, forging plants, and machining corporations.
             </p>
           </div>
 
@@ -51,8 +51,11 @@ export default function Clients({ setActivePage }) {
                 <div className="client-logo-box client-logo-box-lg">
                   <img
                     src={client.logo}
-                    alt={client.name}
+                    alt={`${client.name} logo`}
+                    width={client.logoWidth}
+                    height={client.logoHeight}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <h3 className="client-card-name">{client.name}</h3>

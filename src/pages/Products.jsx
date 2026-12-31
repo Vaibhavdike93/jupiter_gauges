@@ -2,14 +2,42 @@ import React, { useState, useEffect } from 'react';
 import {
   Search,
   FileText,
-  SlidersHorizontal
+  SlidersHorizontal,
+  ArrowRight
 } from 'lucide-react';
 import { PRODUCTS, PRODUCT_CATEGORIES } from '../data/products';
 import InnerHeroBanner from '../components/InnerHeroBanner';
+import { applyProductCategorySeo, applyBreadcrumbJsonLd, applyProductsJsonLd } from '../utils/seo';
+
+function getCategoryFromHash() {
+  const rawHash = window.location.hash.replace(/^#[/]?/, '').toLowerCase();
+  const parts = rawHash.split('/');
+  if (parts[0] === 'products' && parts[1]) {
+    const match = PRODUCT_CATEGORIES.find((c) => c.id === parts[1]);
+    if (match) return match.id;
+  }
+  return null;
+}
 
 export default function Products({ onOpenQuote, initialCategory = 'all', setActivePage }) {
-  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
+  const [selectedCategory, setSelectedCategory] = useState(
+    () => getCategoryFromHash() || initialCategory
+  );
   const [searchQuery, setSearchQuery] = useState('');
+
+  // Keep category synced with normal <a href="#products/..."> hash links
+  useEffect(() => {
+    const onHashChange = () => {
+      const cat = getCategoryFromHash();
+      if (cat) {
+        setSelectedCategory(cat);
+      } else if (window.location.hash === '#products') {
+        setSelectedCategory('all');
+      }
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   // Expose global hook for navbar dropdown & footer category clicks
   useEffect(() => {
@@ -20,6 +48,30 @@ export default function Products({ onOpenQuote, initialCategory = 'all', setActi
       window.filterProductCategory = null;
     };
   }, []);
+
+  // Update SEO metadata and JSON-LD when filtering by a specific product category
+  useEffect(() => {
+    const activeCat = PRODUCT_CATEGORIES.find((c) => c.id === selectedCategory);
+    if (activeCat) {
+      applyProductCategorySeo(activeCat.name, activeCat.id);
+      applyBreadcrumbJsonLd('products', activeCat.name);
+    }
+    const itemsForSchema =
+      selectedCategory === 'all'
+        ? PRODUCTS
+        : PRODUCTS.filter((p) => p.category === selectedCategory);
+    applyProductsJsonLd(itemsForSchema);
+  }, [selectedCategory]);
+
+  const activeCategoryObj = PRODUCT_CATEGORIES.find((c) => c.id === selectedCategory);
+  const bannerHeading =
+    selectedCategory === 'all' || !activeCategoryObj
+      ? 'High-Precision Gauges & Measuring Instruments'
+      : `${activeCategoryObj.name} Manufacturer in Pune`;
+  const bannerDescription =
+    selectedCategory === 'all' || !activeCategoryObj
+      ? 'Explore our comprehensive range of precision-engineered gauges and measuring solutions manufactured in Pune, Maharashtra to meet demanding industrial quality standards.'
+      : `Explore precision ${activeCategoryObj.name.toLowerCase()} from Jupiter Gauges, a trusted ${activeCategoryObj.name.toLowerCase()} manufacturer in Pune, Maharashtra.`;
 
   const filteredProducts = PRODUCTS.filter((item) => {
     const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
@@ -32,9 +84,9 @@ export default function Products({ onOpenQuote, initialCategory = 'all', setActi
   return (
     <div>
       <InnerHeroBanner
-        heading="High-Precision Gauges & Measuring Instruments"
-        description="Explore our comprehensive range of precision-engineered gauges and measuring solutions designed to meet demanding industrial quality standards."
-        bgImage="./images/thread_gauges.jpg"
+        heading={bannerHeading}
+        description={bannerDescription}
+        bgImage="./images/thread_gauges.webp"
         breadcrumbs={[
           { label: 'Home', pageId: 'home' },
           { label: 'Products' }
@@ -78,17 +130,20 @@ export default function Products({ onOpenQuote, initialCategory = 'all', setActi
             <div className="category-tabs" role="tablist" aria-label="Product categories">
               {PRODUCT_CATEGORIES.map((cat) => {
                 const isActive = selectedCategory === cat.id;
+                const href = cat.id === 'all' ? '#products' : `#products/${cat.id}`;
                 return (
-                  <button
+                  <a
                     key={cat.id}
-                    type="button"
+                    href={href}
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setSelectedCategory(cat.id)}
+                    onClick={() => {
+                      setSelectedCategory(cat.id);
+                    }}
                     className={`category-tab ${isActive ? 'is-active' : ''}`}
                   >
                     {cat.name}
-                  </button>
+                  </a>
                 );
               })}
             </div>
@@ -107,28 +162,35 @@ export default function Products({ onOpenQuote, initialCategory = 'all', setActi
               <p style={{ fontSize: '0.88rem', marginBlockEnd: '18px' }}>
                 Try searching with a different term or clear category filters.
               </p>
-              <button
-                type="button"
+              <a
+                href="#products"
                 onClick={() => { setSelectedCategory('all'); setSearchQuery(''); }}
                 className="btn btn-secondary btn-sm"
               >
                 Reset Filters
-              </button>
+              </a>
             </div>
           ) : (
             <div className="products-grid" style={{ marginBlockEnd: '48px' }}>
               {filteredProducts.map((product) => (
                 <article key={product.id} className="product-card">
-                  <div className="product-img-wrap">
+                  <a href={`#products/${product.category}`} className="product-img-wrap" aria-label={`View ${product.name}`}>
                     <img
                       src={product.image}
-                      alt={product.name}
+                      alt={product.alt || product.name}
+                      width={product.width}
+                      height={product.height}
                       className="product-img"
                       loading="lazy"
+                      decoding="async"
                     />
-                  </div>
+                  </a>
                   <div className="product-card-body">
-                    <h3 className="product-card-title">{product.name}</h3>
+                    <h3 className="product-card-title">
+                      <a href={`#products/${product.category}`} className="product-title-link">
+                        {product.name}
+                      </a>
+                    </h3>
                     <p className="product-card-desc">{product.shortDesc}</p>
                     <div className="product-card-actions">
                       <button
@@ -144,6 +206,54 @@ export default function Products({ onOpenQuote, initialCategory = 'all', setActi
               ))}
             </div>
           )}
+
+          {/* Related Product Links (Internal SEO Linking with <a href>) */}
+          {(() => {
+            const relatedIds =
+              activeCategoryObj && activeCategoryObj.related && activeCategoryObj.related.length > 0
+                ? activeCategoryObj.related
+                : PRODUCT_CATEGORIES.slice(1).map((c) => c.id);
+            const relatedCats = relatedIds
+              .map((id) => PRODUCT_CATEGORIES.find((c) => c.id === id))
+              .filter(Boolean);
+
+            return (
+              <nav aria-label="Related gauge categories" className="related-products-bar">
+                <h3 className="related-products-heading">
+                  {selectedCategory === 'all' ? 'Browse Gauge Categories' : 'Related Gauging Products'}
+                </h3>
+                <div className="related-products-links">
+                  {relatedCats.map((cat) => (
+                    <a
+                      key={cat.id}
+                      href={`#products/${cat.id}`}
+                      onClick={() => {
+                        setSelectedCategory(cat.id);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="related-product-link"
+                    >
+                      <span>{cat.name}</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  ))}
+                  {selectedCategory !== 'all' && (
+                    <a
+                      href="#products"
+                      onClick={() => {
+                        setSelectedCategory('all');
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className="related-product-link"
+                    >
+                      <span>All Products</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </nav>
+            );
+          })()}
 
           {/* Custom Tooling Callout */}
           <div className="callout-box">

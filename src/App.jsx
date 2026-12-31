@@ -3,6 +3,7 @@ import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import QuoteModal from './components/QuoteModal';
 import FloatingContactButtons from './components/FloatingContactButtons';
+import { applyPageSeo, applyBreadcrumbJsonLd } from './utils/seo';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -14,10 +15,11 @@ import Quote from './pages/Quote';
 const VALID_PAGES = ['home', 'about', 'products', 'clients', 'contact', 'quote'];
 
 function getPageFromUrl() {
-  // 1. Check hash first (#about, #/about)
-  const hash = window.location.hash.replace(/^#[/]?/, '').toLowerCase();
-  if (VALID_PAGES.includes(hash)) {
-    return hash;
+  // 1. Check hash first (#about, #/about, #products/plug-gauges)
+  const rawHash = window.location.hash.replace(/^#[/]?/, '').toLowerCase();
+  const hashBase = rawHash.split('/')[0].split('?')[0];
+  if (VALID_PAGES.includes(hashBase)) {
+    return hashBase;
   }
 
   // 2. Check query parameter (?p=/about or ?p=about)
@@ -58,6 +60,12 @@ export default function App() {
       window.removeEventListener('popstate', syncRoute);
     };
   }, []);
+
+  // Update document title, meta description, canonical, Open Graph, and BreadcrumbList JSON-LD per page
+  useEffect(() => {
+    applyPageSeo(activePage);
+    applyBreadcrumbJsonLd(activePage);
+  }, [activePage]);
 
   const navigateToPage = (page) => {
     setActivePage(page);

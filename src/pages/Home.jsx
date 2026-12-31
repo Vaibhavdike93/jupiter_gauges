@@ -17,9 +17,9 @@ import HeroSlider from '../components/HeroSlider';
 const WHY_CHOOSE_US_ITEMS = [
   { icon: Award, title: 'Certified Standards' },
   { icon: Truck, title: 'Fast & Rush Support' },
-  { icon: ThumbsUp, title: 'Sub-Micron Precision' },
+  { icon: ThumbsUp, title: 'Sub Micron Precision' },
   { icon: UserCheck, title: 'Skilled Metrologists' },
-  { icon: Wrench, title: 'High-Grade Materials' },
+  { icon: Wrench, title: 'High Grade Materials' },
   { icon: CalendarCheck, title: 'Dependable Turnaround' }
 ];
 
@@ -36,25 +36,32 @@ export default function Home({ setActivePage, onOpenQuote }) {
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Gauging Products</span>
-            <h2 className="section-title">Precision Gauging Solutions</h2>
+            <h2 className="section-title">Gauging Solutions</h2>
             <p className="section-subtitle">
-              Engineered for dimensional inspection on production lines, quality assurance cells, and metrology standards laboratories.
+              As a gauges manufacturer in Pune, Maharashtra, we supply reliable instruments for production lines, quality assurance cells, and inspection rooms.
             </p>
           </div>
 
           <div className="products-grid-featured">
             {featuredProducts.map((product) => (
               <article key={product.id} className="product-card">
-                <div className="product-img-wrap">
+                <a href={`#products/${product.category}`} className="product-img-wrap" aria-label={`View ${product.name}`}>
                   <img
                     src={product.image}
-                    alt={product.name}
+                    alt={product.alt || product.name}
+                    width={product.width}
+                    height={product.height}
                     className="product-img"
                     loading="lazy"
+                    decoding="async"
                   />
-                </div>
+                </a>
                 <div className="product-card-body">
-                  <h3 className="product-card-title">{product.name}</h3>
+                  <h3 className="product-card-title">
+                    <a href={`#products/${product.category}`} className="product-title-link">
+                      {product.name}
+                    </a>
+                  </h3>
                   <p className="product-card-desc">{product.shortDesc}</p>
                   <div className="product-card-actions">
                     <button
@@ -114,15 +121,15 @@ export default function Home({ setActivePage, onOpenQuote }) {
               </div>
             </div>
 
-            <figure className="media-frame">
+            <figure className="media-frame media-frame-contain">
               <img
-                src="./images/metrology_lab.jpg"
-                alt="Jupiter Gauges - Dimensional Metrology Lab and Standards Room"
+                src="./images/jupiter_gauges_collection.webp"
+                alt="Jupiter Gauges precision plug gauges, ring gauges, thread plug gauge, and snap gauge collection"
+                width={1600}
+                height={1200}
                 loading="lazy"
+                decoding="async"
               />
-              <figcaption className="media-caption">
-                Metrology room with comparative length standards and granite inspection surface
-              </figcaption>
             </figure>
           </div>
         </div>
@@ -162,7 +169,7 @@ export default function Home({ setActivePage, onOpenQuote }) {
             <span className="section-tag">Trusted Partnerships</span>
             <h2 className="section-title">Our Esteemed Clients &amp; Industry Partners</h2>
             <p className="section-subtitle">
-              Supplying high-precision limit gauges and metrology standards to India's leading manufacturing enterprises.
+              Supplying high precision limit gauges and metrology standards to India's leading manufacturing enterprises.
             </p>
           </div>
 
@@ -172,8 +179,11 @@ export default function Home({ setActivePage, onOpenQuote }) {
                 <div className="client-logo-box">
                   <img
                     src={client.logo}
-                    alt={client.name}
+                    alt={`${client.name} logo`}
+                    width={client.logoWidth}
+                    height={client.logoHeight}
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="client-card-name">{client.name}</div>

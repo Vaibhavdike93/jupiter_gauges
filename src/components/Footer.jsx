@@ -46,9 +46,13 @@ export default function Footer({ setActivePage }) {
               aria-label="Jupiter Gauges Home"
             >
               <img
-                src="./images/jupiter_gauges_logo.png"
-                alt="Jupiter Gauges"
+                src="./images/jupiter_gauges_logo.webp"
+                alt="Jupiter Gauges – micron matters"
+                width={720}
+                height={291}
                 className="brand-logo-img"
+                loading="lazy"
+                decoding="async"
               />
             </button>
             <p className="footer-desc">

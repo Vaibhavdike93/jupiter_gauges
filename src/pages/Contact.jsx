@@ -54,9 +54,9 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
   return (
     <div>
       <InnerHeroBanner
-        heading="Let's Discuss Your Precision Measurement Requirements"
-        description="Connect with our team for product enquiries, technical assistance, custom gauging requirements and business collaborations."
-        bgImage="./images/od_master.jpg"
+        heading="Let's Discuss Your Gauges Measurement Requirements"
+        description="Connect with experienced gauge suppliers in Kharadi, Pune for product enquiries, technical assistance, custom gauging requirements and business collaborations."
+        bgImage="./images/workbench_inspection.webp"
         breadcrumbs={[
           { label: 'Home', pageId: 'home' },
           { label: 'Contact Us' }
@@ -74,7 +74,7 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
                 Manufacturing Facility &amp; Sales Office
               </h2>
               <p style={{ marginBlockEnd: '28px', fontSize: '0.92rem' }}>
-                Our customer desk and metrology lab are operational Monday through Sunday (Thursday is a weekly holiday).
+                Visit or reach Jupiter Gauges your local gauge suppliers in Kharadi, Pune open 8:00 AM to 8:00 PM (closed Thursday).
               </p>
 
               <div className="contact-cards-stack">
@@ -165,7 +165,7 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
                         id="contact-company"
                         type="text"
                         className={`form-input ${errors.company ? 'is-error' : ''}`}
-                        placeholder="e.g. Precision Engineering Ltd."
+                        placeholder="e.g. ABC Engineering Ltd."
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                       />
@@ -252,18 +252,18 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
             <h3 style={{ fontSize: '1.25rem', marginBlockEnd: '16px' }}>
               Plant Geographic Location
             </h3>
-            <div className="location-card">
-              <div className="location-icon-wrap" aria-hidden="true">
-                <MapPin size={24} />
-              </div>
-              <h4 style={{ fontSize: '1.1rem', marginBlockEnd: '8px' }}>
-                Jupiter Gauges Works &amp; Metrology Center
-              </h4>
-              <p style={{ fontSize: '0.9rem', maxInlineSize: '460px', margin: '0 auto 10px' }}>
-                {COMPANY_INFO.contact.addressLine1}, {COMPANY_INFO.contact.addressLine2}, {COMPANY_INFO.contact.addressState}
-              </p>
-              <div style={{ fontSize: '0.78rem', color: 'var(--color-grey-muted)', fontFamily: 'var(--font-mono)' }}>
-                Industrial manufacturing and metrology inspection facility. Factory visits by appointment.
+            <div className="location-card location-card-map">
+              <div className="location-map-wrap" style={{ borderBlockEnd: 'none' }}>
+                <iframe
+                  title="Jupiter Gauges location in Kharadi, Pune"
+                  src="https://maps.google.com/maps?q=Jupiter%20Gauges%2C%20Sr.%20No.%2027%2C%20Behind%20Hotel%20Relax%2C%20Kharadi%2C%20Pune%20411014%2C%20Maharashtra%2C%20India&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  width="100%"
+                  height="400"
+                  style={{ border: 0, display: 'block' }}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
               </div>
             </div>
           </div>
