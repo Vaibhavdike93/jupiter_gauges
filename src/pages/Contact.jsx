@@ -10,6 +10,7 @@ import {
 import { COMPANY_INFO } from '../data/company';
 import { PRODUCTS } from '../data/products';
 import InnerHeroBanner from '../components/InnerHeroBanner';
+import { sendEnquiry } from '../utils/sendEnquiry';
 
 export default function Contact({ preselectedProduct = null, setActivePage }) {
   const [formData, setFormData] = useState({
@@ -23,6 +24,8 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const phoneHref = `tel:${COMPANY_INFO.contact.phonePrimary.replace(/[^0-9+]/g, '')}`;
   const emailHref = `mailto:${COMPANY_INFO.contact.emailSales}`;
@@ -40,7 +43,7 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const valErrors = validate();
     if (Object.keys(valErrors).length > 0) {
@@ -48,7 +51,25 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      await sendEnquiry({
+        source: 'Contact Form',
+        product: formData.productInterest,
+        name: formData.name.trim(),
+        company: formData.company.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim()
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send enquiry. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -235,12 +256,19 @@ export default function Contact({ preselectedProduct = null, setActivePage }) {
                     </div>
                   </div>
 
+                  {submitError && (
+                    <div className="form-submit-error" role="alert">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     className="btn btn-primary btn-block btn-lg"
                     style={{ marginBlockStart: '20px' }}
+                    disabled={isSubmitting}
                   >
-                    <Send size={16} aria-hidden="true" /> Submit Technical Enquiry
+                    <Send size={16} aria-hidden="true" /> {isSubmitting ? 'Sending...' : 'Submit Technical Enquiry'}
                   </button>
                 </form>
               )}

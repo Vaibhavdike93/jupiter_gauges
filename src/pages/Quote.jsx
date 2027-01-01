@@ -12,6 +12,7 @@ import {
 import { PRODUCTS } from '../data/products';
 import { COMPANY_INFO } from '../data/company';
 import InnerHeroBanner from '../components/InnerHeroBanner';
+import { sendEnquiry } from '../utils/sendEnquiry';
 
 export default function Quote({ setActivePage }) {
   const [formData, setFormData] = useState({
@@ -32,6 +33,9 @@ export default function Quote({ setActivePage }) {
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
   const [referenceId, setReferenceId] = useState('');
+  const [drawingFile, setDrawingFile] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const errs = {};
@@ -46,7 +50,7 @@ export default function Quote({ setActivePage }) {
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const valErrors = validate();
     if (Object.keys(valErrors).length > 0) {
@@ -54,11 +58,34 @@ export default function Quote({ setActivePage }) {
       return;
     }
 
-    const ref = `JG-RFQ-${Math.floor(100000 + Math.random() * 900000)}`;
-    setReferenceId(ref);
     setErrors({});
-    setSubmitted(true);
-    window.scrollTo({ top: 320, behavior: 'smooth' });
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const result = await sendEnquiry(
+        {
+          source: 'RFQ Page',
+          product: formData.product,
+          name: formData.name.trim(),
+          company: formData.company.trim(),
+          email: formData.email.trim(),
+          phone: formData.phone.trim(),
+          toleranceClass: formData.toleranceClass,
+          nominalSize: formData.nominalSize.trim(),
+          quantity: formData.quantity,
+          message: formData.notes.trim()
+        },
+        drawingFile
+      );
+      setReferenceId(result.referenceId || '');
+      setSubmitted(true);
+      window.scrollTo({ top: 320, behavior: 'smooth' });
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to submit RFQ. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleDownloadTransmittal = () => {
@@ -322,6 +349,7 @@ Sales Desk: ${COMPANY_INFO.contact.emailSales} | ${COMPANY_INFO.contact.phonePri
                           style={{ display: 'none' }}
                           onChange={(e) => {
                             if (e.target.files && e.target.files[0]) {
+                              setDrawingFile(e.target.files[0]);
                               setFormData({ ...formData, fileName: e.target.files[0].name });
                             }
                           }}
@@ -349,12 +377,19 @@ Sales Desk: ${COMPANY_INFO.contact.emailSales} | ${COMPANY_INFO.contact.phonePri
                     </div>
                   </div>
 
+                  {submitError && (
+                    <div className="form-submit-error" role="alert">
+                      {submitError}
+                    </div>
+                  )}
+
                   <button
                     type="submit"
                     className="btn btn-primary btn-block btn-lg"
                     style={{ marginBlockStart: '22px' }}
+                    disabled={isSubmitting}
                   >
-                    <Send size={16} aria-hidden="true" /> Submit Request for Quotation (RFQ)
+                    <Send size={16} aria-hidden="true" /> {isSubmitting ? 'Sending...' : 'Submit Request for Quotation (RFQ)'}
                   </button>
                 </form>
               )}

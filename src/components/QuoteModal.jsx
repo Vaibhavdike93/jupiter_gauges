@@ -5,6 +5,7 @@ import {
   Send
 } from 'lucide-react';
 import { PRODUCTS } from '../data/products';
+import { sendEnquiry } from '../utils/sendEnquiry';
 
 export default function QuoteModal({ isOpen, onClose, preselectedProduct = null }) {
   const dialogRef = useRef(null);
@@ -21,6 +22,8 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
 
   const [errors, setErrors] = useState({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const resetForm = useCallback(() => {
     setFormData({
@@ -32,6 +35,8 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
     });
     setProductChoice('');
     setErrors({});
+    setSubmitError('');
+    setIsSubmitting(false);
     setSubmitted(false);
   }, []);
 
@@ -108,7 +113,7 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
     return errs;
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -116,7 +121,25 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
       return;
     }
     setErrors({});
-    setSubmitted(true);
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      await sendEnquiry({
+        source: 'Quick Quote Modal',
+        product: activeProduct,
+        name: formData.name.trim(),
+        company: formData.company.trim(),
+        phone: formData.phone.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim()
+      });
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(err.message || 'Unable to send quotation request. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -260,13 +283,19 @@ export default function QuoteModal({ isOpen, onClose, preselectedProduct = null 
               </div>
             </div>
 
+            {submitError && (
+              <div className="form-submit-error" role="alert">
+                {submitError}
+              </div>
+            )}
+
             <div className="form-footer-bar">
               <div className="btn-group">
-                <button type="button" onClick={handleModalClose} className="btn btn-outline-grey btn-sm">
+                <button type="button" onClick={handleModalClose} className="btn btn-outline-grey btn-sm" disabled={isSubmitting}>
                   Cancel
                 </button>
-                <button type="submit" className="btn btn-primary btn-sm">
-                  <Send size={14} aria-hidden="true" /> Submit RFQ
+                <button type="submit" className="btn btn-primary btn-sm" disabled={isSubmitting}>
+                  <Send size={14} aria-hidden="true" /> {isSubmitting ? 'Sending...' : 'Submit RFQ'}
                 </button>
               </div>
             </div>
